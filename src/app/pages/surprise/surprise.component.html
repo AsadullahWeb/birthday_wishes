@@ -1,0 +1,26 @@
+<h1 class="fade">A Surprise For You</h1>
+
+<div class="stage">
+  <div class="reveal" *ngIf="open">
+    <div class="balloon">Happy<br>Birthday</div>
+    <div class="string"></div>
+    <img [src]="site.photo" [alt]="site.name">
+    <div class="who">{{ site.name }}</div>
+  </div>
+
+  <div class="sparks" *ngIf="open">
+    <i *ngFor="let a of sparks" [style.transform]="'rotate(' + a + 'deg)'"><b></b></i>
+  </div>
+
+  <button type="button" class="gift" [class.opened]="open" (click)="open = !open">
+    <span class="lid"></span><span class="box"></span>
+  </button>
+</div>
+<p class="hint">{{ open ? 'Tap the box to close' : 'Tap the gift' }}</p>
+
+<h2>Pop the balloons</h2>
+<div class="pops">
+  <button type="button" *ngFor="let b of balloons" [class.popped]="b.popped" (click)="b.popped = true">
+    {{ b.popped ? b.word : '' }}
+  </button>
+</div>

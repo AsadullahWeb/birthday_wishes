@@ -1,0 +1,26 @@
+<h1 class="fade">Celebrate Someone</h1>
+
+<form class="card narrow fade" *ngIf="wish.user" (ngSubmit)="create()">
+  <input name="name" [(ngModel)]="form.name" placeholder="Birthday person's name" maxlength="40">
+  <input name="date" type="date" [(ngModel)]="form.date">
+  <textarea name="message" [(ngModel)]="form.message" rows="3" maxlength="300" placeholder="Your wish"></textarea>
+  <input type="file" accept="image/*" (change)="pickPhoto($event)">
+  <img class="preview" *ngIf="form.photo" [src]="form.photo" alt="Preview">
+  <button class="btn" [disabled]="busy">Create birthday card</button>
+</form>
+
+<p class="card center" *ngIf="!wish.user">
+  <a routerLink="/account">Log in</a> to create a birthday card.
+</p>
+
+<p class="error center" *ngIf="error">{{ error }}</p>
+
+<div class="list">
+  <div class="card item fade" *ngFor="let c of cards" [class.party]="c.days === 0">
+    <img *ngIf="c.photo" [src]="c.photo" [alt]="c.name">
+    <h2>{{ c.name }}</h2>
+    <p class="tag">{{ c.days === 0 ? '🎉 Today!' : c.days + ' days to go' }}</p>
+    <p>{{ c.message }}</p>
+    <small>From {{ c.by }}</small>
+  </div>
+</div>

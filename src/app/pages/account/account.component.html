@@ -1,0 +1,17 @@
+<h1 class="fade">{{ isNew ? 'Create Account' : 'Login' }}</h1>
+
+<div class="card narrow center" *ngIf="service.user">
+  <p>Hello, <b>{{ service.user.name }}</b>!</p>
+  <button type="button" class="btn" (click)="service.logout()">Logout</button>
+</div>
+
+<form class="card narrow fade" *ngIf="!service.user" #f="ngForm" (ngSubmit)="submit()">
+  <input *ngIf="isNew" name="name" [(ngModel)]="name" placeholder="Your name" maxlength="40" required>
+  <input name="email" type="email" [(ngModel)]="email" placeholder="Email" required email>
+  <input name="password" type="password" [(ngModel)]="password" placeholder="Password (min 6)" minlength="6" required>
+  <button class="btn" [disabled]="f.invalid || busy">{{ isNew ? 'Sign up' : 'Login' }}</button>
+  <p class="error" *ngIf="error">{{ error }}</p>
+  <button type="button" class="link" (click)="isNew = !isNew">
+    {{ isNew ? 'Already have an account? Login' : 'Create a new account' }}
+  </button>
+</form>

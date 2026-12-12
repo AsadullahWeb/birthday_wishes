@@ -1,0 +1,78 @@
+<div class="confetti" *ngIf="today">
+  <i *ngFor="let c of confetti" [style.left.%]="c.left"
+     [style.animationDelay.s]="c.delay" [style.background]="c.color"></i>
+</div>
+
+<div class="stars">
+  <span *ngFor="let c of confetti" [style.left.%]="c.left" [style.top.%]="(c.left * 7) % 100"
+        [style.animationDelay.s]="c.delay">✦</span>
+</div>
+
+<div class="hearts">
+  <span *ngFor="let n of [0,1,2,3,4,5,6,7]" [style.left.%]="n * 12 + 4"
+        [style.animationDelay.s]="n * 1.3">♥</span>
+</div>
+
+<section class="hero fade">
+  <div class="photo">
+    <img *ngIf="hasPhoto" [src]="site.photo" [alt]="site.name" (error)="hasPhoto = false">
+    <span *ngIf="!hasPhoto">{{ site.name.charAt(0) }}</span>
+  </div>
+  <h1>Happy Birthday</h1>
+  <h2>{{ site.name }}</h2>
+  <p class="date">{{ dateText }}</p>
+</section>
+
+<p class="today fade" *ngIf="today">Today is your day!</p>
+
+<div class="count fade" *ngIf="!today">
+  <div class="box" *ngFor="let t of time"><b>{{ t.value }}</b><small>{{ t.label }}</small></div>
+</div>
+
+<h2 class="heading"> Memories</h2>
+<div class="gallery">
+  <figure *ngFor="let p of site.photos; let i = index" #card
+          [style.animationDelay.s]="i * 0.3" (click)="selected = p.src">
+    <img [src]="p.src" [alt]="p.caption" (error)="card.hidden = true">
+    <figcaption>{{ p.caption }}</figcaption>
+  </figure>
+</div>
+
+<div class="viewer" *ngIf="selected" (click)="selected = ''">
+  <img [src]="selected" alt="Memory">
+  <p>Tap to close</p>
+</div>
+
+<section class="card fade">
+  <button type="button" class="cake" (click)="lit = !lit">
+    <span class="candles">
+      <span class="candle" *ngFor="let n of [1, 2, 3]"><span class="flame" *ngIf="lit"></span></span>
+    </span>
+    <span class="layer top"></span>
+    <span class="layer bottom"></span>
+  </button>
+  <p class="hint">{{ lit ? 'Make a wish and tap the cake' : 'May your wish come true!' }}</p>
+</section>
+
+<section class="card message">
+  <p class="fade" *ngFor="let line of site.message; let i = index"
+     [style.animationDelay.s]="i * 0.6">{{ line }}</p>
+  <p class="sign">{{ site.from }}</p>
+</section>
+
+<h2 class="heading">A Secret Letter</h2>
+<label class="envelope">
+  <input type="checkbox">
+  <span class="back"></span>
+  <span class="letter">
+    <b>Dear {{ site.name }},</b>
+    Thank you for every laugh, every secret and every memory. I am so lucky to have you. Happy Birthday!
+    <em>{{ site.from }}</em>
+  </span>
+  <span class="front"></span>
+  <span class="flap"></span>
+  <span class="seal">♥</span>
+</label>
+<p class="hint">Tap the envelope</p>
+
+<p class="center"><a class="btn" routerLink="/wishes">Send a wish</a></p>

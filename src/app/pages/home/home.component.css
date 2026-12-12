@@ -1,0 +1,29 @@
+.hero { text-align: center; }
+.photo { width: min(220px, 60vw); aspect-ratio: 1; margin: 10px auto 20px; border-radius: 50%;
+  border: 4px solid #d4af37; overflow: hidden; display: grid; place-items: center;
+  font: 90px 'Great Vibes', cursive; color: #d4af37; animation: glow 2.5s ease-in-out infinite alternate; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.date { color: #d4af37; letter-spacing: 2px; }
+.today, .sign { font-family: 'Great Vibes', cursive; }
+.today { text-align: center; font-size: 2.4rem; margin: 24px; }
+.count { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 460px; margin: 28px auto; }
+.box { background: #111; border: 1px solid #d4af3766; border-radius: 14px; padding: 12px 4px; text-align: center; }
+.box b { display: block; font-size: clamp(1.4rem, 6vw, 2.2rem); color: #d4af37; }
+.message p { margin-bottom: 14px; line-height: 1.8; }
+.message .sign { font-size: 2rem; color: #d4af37; text-align: right; }
+
+.cake { display: block; margin: 20px auto 0; background: none; border: 0; cursor: pointer; width: 200px; }
+.candles { display: flex; justify-content: center; gap: 28px; }
+.candle { position: relative; width: 8px; height: 40px; background: #fff; border-radius: 3px; }
+.flame { position: absolute; top: -20px; left: -3px; width: 14px; height: 20px; background: #ffb52e;
+  border-radius: 50% 50% 45% 45%; box-shadow: 0 0 20px 6px #ffb52e88; animation: flicker .25s infinite alternate; }
+.layer { display: block; margin: auto; height: 46px; border-radius: 10px; border-top: 10px solid #f3d572; background: #6b4a12; }
+.layer.top { width: 140px; }
+.layer.bottom { width: 200px; }
+
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.confetti i { position: absolute; top: -20px; width: 8px; height: 14px; animation: fall 5s linear infinite; }
+
+@keyframes glow { from { box-shadow: 0 0 10px #d4af3766; } to { box-shadow: 0 0 45px #d4af37; } }
+@keyframes flicker { to { transform: scale(.85, 1.15) rotate(3deg); } }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }

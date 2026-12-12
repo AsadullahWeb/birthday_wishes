@@ -1,0 +1,24 @@
+<h1 class="fade">Birthday Wishes</h1>
+
+<form class="card fade" *ngIf="service.user" (ngSubmit)="send()">
+  <textarea name="text" [(ngModel)]="text" rows="3" maxlength="300" placeholder="Write your wish..."></textarea>
+  <button class="btn" [disabled]="busy">Send wish</button>
+</form>
+
+<p class="card center" *ngIf="!service.user">
+  <a routerLink="/account">Create an account or log in</a> to send a wish.
+</p>
+
+<p class="error center" *ngIf="error">{{ error }}</p>
+
+<div class="grid">
+  <div class="card fade" *ngFor="let w of wishes"><p>{{ w.text }}</p><b>{{ w.name }}</b></div>
+</div>
+<p class="hint" *ngIf="!isPrivate && !wishes.length">No wishes yet. Be the first!</p>
+<p class="card center" *ngIf="isPrivate">🔒 Wishes are private. Only the birthday person can see them.</p>
+
+<p class="center" *ngIf="service.isOwner">
+  <button type="button" class="btn" (click)="toggleShare()">
+    {{ shared ? 'Make private' : 'Show to everyone' }}
+  </button>
+</p>

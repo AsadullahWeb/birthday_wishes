@@ -1,0 +1,8 @@
+.preview { display: block; width: 120px; height: 120px; object-fit: cover; border-radius: 50%; margin: 0 auto 12px; }
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.item { margin: 0; text-align: center; overflow-wrap: anywhere; transition: transform .3s; }
+.item:hover { transform: translateY(-8px); }
+.item img { width: 140px; height: 140px; object-fit: cover; border-radius: 50%; border: 3px solid #d4af37; }
+.tag { color: #d4af37; margin-bottom: 8px; }
+.party { animation: party 1s ease-in-out infinite alternate; }
+@keyframes party { from { box-shadow: 0 0 5px #d4af37; } to { box-shadow: 0 0 35px #d4af37; } }
